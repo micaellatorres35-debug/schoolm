@@ -8,7 +8,7 @@
         <section class="cna-stats" aria-label="Community statistics">
             <div class="cna-stat-card">
                 <div class="cna-stat-label">Total Communities</div>
-                <div class="cna-stat-value">12</div>
+                <div class="cna-stat-value" id="cnaTotalCommunities">0</div>
                 <div class="cna-stat-meta">Registered communities</div>
             </div>
             <div class="cna-stat-card">

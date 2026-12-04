@@ -1298,3 +1298,71 @@
                 background: #ffffff;
             }
 
+            /* Community Extension Coordinator static dashboard redesign */
+            .ced-dashboard-header {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+                border: 1px solid #e8eaf2;
+            }
+            .ced-dashboard-header h1 { margin: 3px 0 4px; color: #1f2937; }
+            .ced-dashboard-header p { margin: 0; color: #6b7280; font-size: 14px; }
+            .ced-eyebrow, .ced-section-kicker { color: var(--color7); font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+            .ced-header-date { display:flex; align-items:center; gap:8px; color:#64748b; background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; font-size:13px; }
+            .ced-dashboard { display: flex; flex-direction: column; gap: 20px; }
+            .ced-summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; }
+            .ced-summary-card { min-height:112px; display:flex; align-items:center; gap:14px; background:#fff; border:1px solid #e7eaf0; border-radius:12px; padding:18px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+            .ced-summary-icon { width:48px; height:48px; border-radius:12px; display:grid; place-items:center; font-size:19px; }
+            .ced-summary-card p { margin:0 0 5px; color:#6b7280; font-size:12px; font-weight:700; }
+            .ced-summary-card strong { color:#172033; font-size:26px; line-height:1; }
+            .ced-tone-purple .ced-summary-icon { background:#ede9fe; color:#6d28d9; }
+            .ced-tone-blue .ced-summary-icon { background:#dbeafe; color:#2563eb; }
+            .ced-tone-green .ced-summary-icon { background:#dcfce7; color:#15803d; }
+            .ced-tone-orange .ced-summary-icon { background:#ffedd5; color:#ea580c; }
+            .ced-panel { background:#fff; border:1px solid #e7eaf0; border-radius:12px; box-shadow:0 2px 8px rgba(15,23,42,.04); }
+            .ced-status-panel { padding:20px; }
+            .ced-panel-header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:16px; }
+            .ced-panel-header h2 { margin:3px 0 0; color:#1f2937; font-size:17px; }
+            .ced-total-label { color:#64748b; background:#f8fafc; border:1px solid #e2e8f0; border-radius:999px; padding:7px 10px; font-size:12px; }
+            .ced-status-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; }
+            .ced-status-item { border:1px solid #edf0f4; border-radius:10px; padding:14px; }
+            .ced-status-heading { display:flex; align-items:center; gap:8px; color:#475569; font-size:13px; }
+            .ced-status-heading strong { margin-left:auto; color:#1f2937; font-size:16px; }
+            .ced-status-dot { width:9px; height:9px; border-radius:50%; }
+            .ced-dot-planned { background:#64748b; }.ced-dot-ongoing { background:#2563eb; }.ced-dot-completed { background:#16a34a; }.ced-dot-pending { background:#d97706; }
+            .ced-progress { height:6px; margin:12px 0 7px; overflow:hidden; border-radius:999px; background:#edf0f4; }
+            .ced-progress span { display:block; height:100%; border-radius:999px; }
+            .ced-progress-planned { background:#64748b; }.ced-progress-ongoing { background:#2563eb; }.ced-progress-completed { background:#16a34a; }.ced-progress-pending { background:#d97706; }
+            .ced-status-item small { color:#94a3b8; font-size:11px; }
+            .ced-main-grid { display:grid; grid-template-columns:minmax(0,1.75fr) minmax(280px,.75fr); gap:20px; }
+            .ced-upcoming, .ced-impact-panel, .ced-recent, .ced-pending { padding:20px; }
+            .ced-text-button { border:0; background:transparent; color:var(--color7); font-size:12px; font-weight:700; cursor:pointer; }
+            .ced-table-wrap { overflow-x:auto; }
+            .ced-table { width:100%; border-collapse:collapse; }
+            .ced-table th { padding:10px 12px; background:#f8fafc; color:#64748b; font-size:10px; text-align:left; text-transform:uppercase; letter-spacing:.06em; }
+            .ced-table td { padding:14px 12px; border-top:1px solid #edf0f4; color:#64748b; font-size:12px; white-space:nowrap; }
+            .ced-table td strong { color:#334155; }
+            .ced-status-badge { display:inline-block; border-radius:999px; padding:5px 8px; font-size:10px; font-weight:800; }
+            .ced-badge-confirmed { color:#15803d; background:#dcfce7; }.ced-badge-preparing { color:#1d4ed8; background:#dbeafe; }.ced-badge-pending { color:#a16207; background:#fef3c7; }
+            .ced-action-button { width:32px; height:32px; border:1px solid #e2e8f0; border-radius:8px; background:#fff; color:#64748b; cursor:pointer; }
+            .ced-action-button:hover { color:var(--color7); border-color:#c4b5fd; }
+            .ced-impact-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+            .ced-impact-card { min-height:105px; display:flex; flex-direction:column; justify-content:flex-end; border:1px solid #edf0f4; border-radius:10px; padding:12px; }
+            .ced-impact-icon { width:32px; height:32px; display:grid; place-items:center; margin-bottom:auto; border-radius:8px; background:#eef2ff; color:var(--color7); }
+            .ced-impact-card strong { color:#1f2937; font-size:20px; }.ced-impact-card span { color:#94a3b8; font-size:10px; margin-top:3px; }
+            .ced-bottom-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(320px,.85fr); gap:20px; }
+            .ced-activity-list, .ced-task-list { display:flex; flex-direction:column; }
+            .ced-activity-item { display:grid; grid-template-columns:38px minmax(0,1fr) auto; align-items:center; gap:10px; padding:10px 0; border-top:1px solid #edf0f4; }
+            .ced-activity-item:first-child { border-top:0; }
+            .ced-activity-icon { width:36px; height:36px; display:grid; place-items:center; border-radius:50%; background:#f1f5f9; color:var(--color7); font-size:13px; }
+            .ced-activity-copy { display:flex; flex-direction:column; min-width:0; }.ced-activity-copy strong { color:#334155; font-size:12px; }.ced-activity-copy span { color:#94a3b8; font-size:11px; margin-top:3px; }
+            .ced-activity-item time { color:#94a3b8; font-size:10px; white-space:nowrap; }
+            .ced-count-badge { border-radius:999px; background:#fff7ed; color:#c2410c; padding:6px 9px; font-size:10px; font-weight:800; }
+            .ced-task-item { min-height:68px; display:grid; grid-template-columns:4px minmax(0,1fr) 32px; align-items:center; gap:12px; border-top:1px solid #edf0f4; }
+            .ced-task-item:first-child { border-top:0; }.ced-task-marker { height:38px; border-radius:999px; }
+            .ced-task-proposal { background:#2563eb; }.ced-task-report { background:#16a34a; }.ced-task-approval { background:#d97706; }.ced-task-assessment { background:#7c3aed; }
+            .ced-task-copy { display:flex; flex-direction:column; }.ced-task-copy strong { color:#334155; font-size:12px; }.ced-task-copy span { color:#94a3b8; font-size:10px; margin-top:4px; }
+@media (max-width:1024px) { .ced-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.ced-status-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.ced-main-grid,.ced-bottom-grid{grid-template-columns:1fr;} }
+@media (max-width:640px) { .ced-dashboard-header{align-items:flex-start;}.ced-header-date{display:none;}.ced-summary-grid{grid-template-columns:1fr 1fr;gap:10px;}.ced-summary-card{min-height:96px;padding:12px;}.ced-summary-icon{width:40px;height:40px;}.ced-summary-card strong{font-size:21px;}.ced-status-grid,.ced-impact-grid{grid-template-columns:1fr 1fr;}.ced-status-panel,.ced-upcoming,.ced-impact-panel,.ced-recent,.ced-pending{padding:14px;}.ced-panel-header{align-items:flex-start;}.ced-activity-item{grid-template-columns:36px minmax(0,1fr);}.ced-activity-item time{grid-column:2;}.ced-task-item{grid-template-columns:4px minmax(0,1fr) 32px;} }
+@media (max-width:430px) { .ced-summary-grid,.ced-status-grid{grid-template-columns:1fr;}.ced-impact-grid{grid-template-columns:1fr 1fr;}.ced-table td,.ced-table th{padding-left:8px;padding-right:8px;} }
+

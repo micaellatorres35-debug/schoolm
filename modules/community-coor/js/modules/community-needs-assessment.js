@@ -1,15 +1,4 @@
-const cnaCommunityData = [
-    { id: 1, community: 'Brgy. San Jose', focusArea: 'Literacy', status: 'Selected', location: 'San Jose, Valencia' },
-    { id: 2, community: 'Brgy. Muzon', focusArea: 'Health', status: 'Proposed', location: 'Muzon, San Jose' },
-    { id: 3, community: 'Brgy. Poblacion', focusArea: 'Livelihood', status: 'Selected', location: 'Poblacion, Bahay' }
-];
-
-const cnaStatValues = {
-    totalCommunities: 12,
-    totalAssessments: 24,
-    identifiedIssues: 18,
-    totalBeneficiaries: 350
-};
+let cnaCommunityData = [];
 
 function cnaInitPage() {
     const root = document.getElementById('cnaRoot');
@@ -23,28 +12,44 @@ function cnaInitPage() {
     const summaryText = root.querySelector('#cnaSummaryText');
     const modal = root.querySelector('#cnaModal');
     const modalContent = root.querySelector('#cnaModalContent');
+    const totalCommunitiesValue = root.querySelector('#cnaTotalCommunities');
+
+    function escapeHtml(value) {
+        return String(value ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
 
     function renderTable(records) {
         if (!tableBody) return;
 
         if (!records.length) {
             tableBody.innerHTML = '<tr><td colspan="3" class="cna-empty-row">No records found.</td></tr>';
-            if (summaryText) summaryText.textContent = 'Showing 0 sample records · Page 1 of 1';
+            if (summaryText) summaryText.textContent = 'Showing 0 records · Page 1 of 1';
             return;
         }
 
         tableBody.innerHTML = records.map(record => {
-            const badgeClass = record.status === 'Selected' ? 'cna-status cna-status-selected' : 'cna-status cna-status-proposed';
+            const status = String(record.status || '');
+            const statusClass = status.toLowerCase() === 'selected'
+                ? 'cna-status cna-status-selected'
+                : status.toLowerCase() === 'proposed'
+                    ? 'cna-status cna-status-proposed'
+                    : 'cna-status';
+
             return `
-                <tr>
-                    <td class="cna-community-name">${record.community}</td>
-                    <td class="cna-focus-area">${record.focusArea}</td>
-                    <td><span class="${badgeClass}">${record.status}</span></td>
+                <tr data-id="${escapeHtml(record.id)}">
+                    <td class="cna-community-name">${escapeHtml(record.community)}</td>
+                    <td class="cna-focus-area">${escapeHtml(record.focusArea)}</td>
+                    <td><span class="${statusClass}">${escapeHtml(status)}</span></td>
                 </tr>
             `;
         }).join('');
 
-        if (summaryText) summaryText.textContent = `Showing ${records.length} sample records · Page 1 of 1`;
+        if (summaryText) summaryText.textContent = `Showing ${records.length} record${records.length === 1 ? '' : 's'} · Page 1 of 1`;
     }
 
     function filterCommunityRecords() {
@@ -56,6 +61,47 @@ function cnaInitPage() {
         });
 
         renderTable(filtered);
+    }
+
+    async function loadCommunities() {
+        if (!tableBody) return;
+
+        tableBody.innerHTML = '<tr><td colspan="3" class="cna-empty-row">Loading communities...</td></tr>';
+        if (summaryText) summaryText.textContent = 'Loading communities...';
+        if (totalCommunitiesValue) totalCommunitiesValue.textContent = '0';
+
+        try {
+            const response = await fetch('api/get_communities.php', { credentials: 'same-origin' });
+            const result = await response.json();
+
+            if (!response.ok || !result.success) {
+                throw new Error(result.message || 'Unable to load communities.');
+            }
+
+            cnaCommunityData = (Array.isArray(result.data) ? result.data : []).map(row => {
+                const locationParts = [row.barangay, row.municipality].filter(part => part !== null && String(part).trim() !== '');
+                return {
+                    id: row.community_id,
+                    community: row.community_name,
+                    status: row.status,
+                    location: locationParts.join(', '),
+                    focusArea: row.remarks,
+                    ...row
+                };
+            });
+
+            const totalCommunities = cnaCommunityData.filter(record =>
+                record.community !== null && String(record.community).trim() !== ''
+            ).length;
+            if (totalCommunitiesValue) totalCommunitiesValue.textContent = String(totalCommunities);
+
+            filterCommunityRecords();
+        } catch (error) {
+            cnaCommunityData = [];
+            if (totalCommunitiesValue) totalCommunitiesValue.textContent = '0';
+            tableBody.innerHTML = `<tr><td colspan="3" class="cna-empty-row">Error: ${escapeHtml(error.message || 'Unable to load communities.')}</td></tr>`;
+            if (summaryText) summaryText.textContent = 'Unable to load community records';
+        }
     }
 
     if (searchInput) {
@@ -72,20 +118,23 @@ function cnaInitPage() {
         });
     });
 
+    function openCommunityModal(selected) {
+        if (!selected || !modal || !modalContent) return;
+
+        modalContent.innerHTML = `
+            <div class="cna-modal-item"><strong>Community:</strong> ${escapeHtml(selected.community)}</div>
+            <div class="cna-modal-item"><strong>Focus Area:</strong> ${escapeHtml(selected.focusArea)}</div>
+            <div class="cna-modal-item"><strong>Location:</strong> ${escapeHtml(selected.location)}</div>
+            <div class="cna-modal-item"><strong>Status:</strong> ${escapeHtml(selected.status)}</div>
+        `;
+        modal.classList.add('is-open');
+        modal.setAttribute('aria-hidden', 'false');
+    }
+
     const viewDetailsBtn = root.querySelector('#cnaViewDetailsBtn');
     if (viewDetailsBtn) {
         viewDetailsBtn.addEventListener('click', () => {
-            const sample = cnaCommunityData[0];
-            if (modal && modalContent) {
-                modalContent.innerHTML = `
-                    <div class="cna-modal-item"><strong>Community:</strong> ${sample.community}</div>
-                    <div class="cna-modal-item"><strong>Focus Area:</strong> ${sample.focusArea}</div>
-                    <div class="cna-modal-item"><strong>Location:</strong> ${sample.location}</div>
-                    <div class="cna-modal-item"><strong>Status:</strong> ${sample.status}</div>
-                `;
-                modal.classList.add('is-open');
-                modal.setAttribute('aria-hidden', 'false');
-            }
+            openCommunityModal(cnaCommunityData[0]);
         });
     }
 
@@ -96,24 +145,15 @@ function cnaInitPage() {
             modal.setAttribute('aria-hidden', 'true');
         }
 
-        const rowTarget = event.target.closest('.cna-community-name');
+        const rowTarget = event.target.closest('tr[data-id]');
         if (rowTarget && modal && modalContent) {
-            const name = rowTarget.textContent.trim();
-            const selected = cnaCommunityData.find(item => item.community === name);
-            if (!selected) return;
-
-            modalContent.innerHTML = `
-                <div class="cna-modal-item"><strong>Community:</strong> ${selected.community}</div>
-                <div class="cna-modal-item"><strong>Focus Area:</strong> ${selected.focusArea}</div>
-                <div class="cna-modal-item"><strong>Location:</strong> ${selected.location}</div>
-                <div class="cna-modal-item"><strong>Status:</strong> ${selected.status}</div>
-            `;
-            modal.classList.add('is-open');
-            modal.setAttribute('aria-hidden', 'false');
+            const communityId = rowTarget.dataset.id;
+            const selected = cnaCommunityData.find(item => String(item.id) === String(communityId));
+            openCommunityModal(selected);
         }
     });
 
-    renderTable(cnaCommunityData);
+    loadCommunities();
 }
 
 window.addEventListener('page:loaded', function (event) {

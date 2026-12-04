@@ -1,102 +1,140 @@
 ﻿<?php
+// Static sample data for the Community Extension Coordinator dashboard.
+$summaryCards = [
+    ['label'=>'Total Extension Programs','value'=>'24','icon'=>'fa-solid fa-layer-group','tone'=>'purple'],
+    ['label'=>'Upcoming Activities','value'=>'8','icon'=>'fa-solid fa-calendar-days','tone'=>'blue'],
+    ['label'=>'Active Partnerships','value'=>'15','icon'=>'fa-solid fa-handshake','tone'=>'green'],
+    ['label'=>'Registered Volunteers','value'=>'186','icon'=>'fa-solid fa-users','tone'=>'orange']
+];
+$programStatus = [
+    ['label'=>'Planned','value'=>7,'percent'=>29,'tone'=>'planned'], ['label'=>'Ongoing','value'=>9,'percent'=>38,'tone'=>'ongoing'],
+    ['label'=>'Completed','value'=>6,'percent'=>25,'tone'=>'completed'], ['label'=>'Pending Approval','value'=>2,'percent'=>8,'tone'=>'pending']
+];
+$upcomingActivities = [
+    ['name'=>'Mangrove Planting Day','date'=>'Nov 28, 2026','location'=>'Barangay San Roque','status'=>'Confirmed'],
+    ['name'=>'Digital Literacy Workshop','date'=>'Dec 02, 2026','location'=>'Tanza Community Center','status'=>'Preparing'],
+    ['name'=>'Health and Wellness Forum','date'=>'Dec 05, 2026','location'=>'Cavite State Hall','status'=>'Confirmed'],
+    ['name'=>'Livelihood Skills Seminar','date'=>'Dec 10, 2026','location'=>'Rosario Civic Center','status'=>'Pending']
+];
+$recentActivities = [
+    ['title'=>'New extension program created','detail'=>'Sustainable Livelihood Program 2026','time'=>'18 minutes ago','icon'=>'fa-solid fa-plus'],
+    ['title'=>'Community needs assessment updated','detail'=>'Barangay San Jose assessment report','time'=>'1 hour ago','icon'=>'fa-solid fa-clipboard-check'],
+    ['title'=>'New partnership recorded','detail'=>'Cavite Provincial Health Office','time'=>'3 hours ago','icon'=>'fa-solid fa-handshake'],
+    ['title'=>'Volunteer registered','detail'=>'Maria Santos joined Coastal Clean-up','time'=>'Yesterday','icon'=>'fa-solid fa-user-plus'],
+    ['title'=>'Activity completed','detail'=>'Nutrition Awareness Orientation','time'=>'Nov 24, 2026','icon'=>'fa-solid fa-circle-check'],
+    ['title'=>'Report submitted','detail'=>'Monthly Activity Accomplishment Report','time'=>'Nov 23, 2026','icon'=>'fa-solid fa-file-circle-check']
+];
+$pendingTasks = [
+    ['title'=>'Youth Skills Development Proposal','type'=>'Proposal','due'=>'Due Nov 29','tone'=>'proposal'],
+    ['title'=>'Coastal Clean-up Accomplishment','type'=>'Completion Report','due'=>'Due Dec 01','tone'=>'report'],
+    ['title'=>'Barangay Health Partnership','type'=>'Approval Request','due'=>'Due Dec 03','tone'=>'approval'],
+    ['title'=>'Community Needs Assessment','type'=>'Report','due'=>'Due Dec 04','tone'=>'assessment']
+];
+$impactCards = [
+    ['label'=>'Total Beneficiaries','value'=>'2,840','icon'=>'fa-solid fa-person-circle-check'],
+    ['label'=>'Communities Served','value'=>'18','icon'=>'fa-solid fa-location-dot'],
+    ['label'=>'Completed Activities','value'=>'64','icon'=>'fa-solid fa-calendar-check'],
+    ['label'=>'Volunteer Participation','value'=>'92%','icon'=>'fa-solid fa-users-gear']
+];
+/* Legacy database-backed implementation (not executed).
 // Dashboard Overview Page - Main analytics and summary for College Coordinator
-require_once dirname(__DIR__) . '/classes/DatabaseHelper.php';
-require_once dirname(__DIR__) . '/classes/EventManager.php';
+// require_once dirname(__DIR__) . '/classes/DatabaseHelper.php';
+// require_once dirname(__DIR__) . '/classes/EventManager.php';
 
-$helper = new DatabaseHelper();
+// $helper = new DatabaseHelper();
 
-// Fetch upcoming appointments and events
-$upcomingEvents = $helper->getUpcomingEvents(5);
+// // Fetch upcoming appointments and events
+// $upcomingEvents = $helper->getUpcomingEvents(5);
 
-// Fetch ALL calendar events from Events Management (cc_events table)
-require_once dirname(dirname(dirname(__DIR__))) . '/database/db.php';
-$database = new Database();
-$conn = $database->getConnection();
-$eventManager = new EventManager($conn);
+// // Fetch ALL calendar events from Events Management (cc_events table)
+// require_once dirname(dirname(dirname(__DIR__))) . '/database/db.php';
+// $database = new Database();
+// $conn = $database->getConnection();
+// $eventManager = new EventManager($conn);
 
-try {
-    $calendarEventsData = $eventManager->getAllEvents();
-} catch (Exception $e) {
-    $calendarEventsData = [];
-}
+// try {
+//     $calendarEventsData = $eventManager->getAllEvents();
+// } catch (Exception $e) {
+//     $calendarEventsData = [];
+// }
 
-// Format calendar events by date for JavaScript with full details
-$eventsByDate = [];
-foreach ($calendarEventsData as $event) {
-    $eventDate = $event['event_date'];
-    if (!isset($eventsByDate[$eventDate])) {
-        $eventsByDate[$eventDate] = [];
-    }
+// // Format calendar events by date for JavaScript with full details
+// $eventsByDate = [];
+// foreach ($calendarEventsData as $event) {
+//     $eventDate = $event['event_date'];
+//     if (!isset($eventsByDate[$eventDate])) {
+//         $eventsByDate[$eventDate] = [];
+//     }
     
-    // Create event object with all details
-    $eventEntry = [
-        'title' => $event['event_title'],
-        'type' => $event['event_type'] ?? 'Academic',
-        'time' => $event['start_time'],
-        'endTime' => $event['end_time'],
-        'location' => $event['location'] ?? '',
-        'description' => $event['description'] ?? '',
-        'status' => $event['status'] ?? 'upcoming',
-        'audience' => $event['target_audience'] ?? ''
-    ];
+//     // Create event object with all details
+//     $eventEntry = [
+//         'title' => $event['event_title'],
+//         'type' => $event['event_type'] ?? 'Academic',
+//         'time' => $event['start_time'],
+//         'endTime' => $event['end_time'],
+//         'location' => $event['location'] ?? '',
+//         'description' => $event['description'] ?? '',
+//         'status' => $event['status'] ?? 'upcoming',
+//         'audience' => $event['target_audience'] ?? ''
+//     ];
     
-    $eventsByDate[$eventDate][] = $eventEntry;
-}
+//     $eventsByDate[$eventDate][] = $eventEntry;
+// }
 
-// Fetch recent activities from all modules
-$recentActivities = $helper->getRecentActivities(15);
+// // Fetch recent activities from all modules
+// $recentActivities = $helper->getRecentActivities(15);
 
-// ===== Priority Alerts Logic (automatic priority based on time remaining) =====
-// Use Asia/Manila timezone for all event time computations
-$tz = new DateTimeZone('Asia/Manila');
-$now = new DateTime('now', $tz);
-$priorityAlerts = [];
-$notificationAlerts = [];
+// // ===== Priority Alerts Logic (automatic priority based on time remaining) =====
+// // Use Asia/Manila timezone for all event time computations
+// $tz = new DateTimeZone('Asia/Manila');
+// $now = new DateTime('now', $tz);
+// $priorityAlerts = [];
+// $notificationAlerts = [];
 
-$currentEmployeeId = $_SESSION['employee_id'] ?? null;
-$currentUserId = null;
-if ($currentEmployeeId !== null) {
-    $userLookup = $conn->prepare('SELECT user_id FROM cc_user_account WHERE employee_id = :employee_id LIMIT 1');
-    $userLookup->execute([':employee_id' => (int) $currentEmployeeId]);
-    $currentUserId = (int) $userLookup->fetchColumn();
-}
+// $currentEmployeeId = $_SESSION['employee_id'] ?? null;
+// $currentUserId = null;
+// if ($currentEmployeeId !== null) {
+//     $userLookup = $conn->prepare('SELECT user_id FROM cc_user_account WHERE employee_id = :employee_id LIMIT 1');
+//     $userLookup->execute([':employee_id' => (int) $currentEmployeeId]);
+//     $currentUserId = (int) $userLookup->fetchColumn();
+// }
 
-$announcementNotifications = [];
-if ($currentUserId) {
-    $announcementStmt = $conn->prepare(
-        'SELECT n.notification_id, n.title, n.message, n.notification_type, n.module, n.record_id, n.created_at,
-                a.image_file,
-                TRIM(CONCAT_WS(" ", e.first_name, e.last_name)) AS author_name,
-                COALESCE(r.role_name, "Admin College Coordinator") AS author_role
-         FROM cc_notifications n
-         LEFT JOIN cc_announcements a ON a.announcement_id = n.record_id
-         LEFT JOIN em_employees e ON e.employee_id = a.created_by
-         LEFT JOIN cc_roles r ON r.role_id = e.role_id
-         WHERE n.user_id = :user_id
-           AND n.module = :module
-         ORDER BY n.created_at DESC
-         LIMIT 20'
-    );
-    $announcementStmt->execute([
-        ':user_id' => $currentUserId,
-        ':module' => 'communications',
-    ]);
-    $announcementRows = $announcementStmt->fetchAll(PDO::FETCH_ASSOC);
+// $announcementNotifications = [];
+// if ($currentUserId) {
+//     $announcementStmt = $conn->prepare(
+//         'SELECT n.notification_id, n.title, n.message, n.notification_type, n.module, n.record_id, n.created_at,
+//                 a.image_file,
+//                 TRIM(CONCAT_WS(" ", e.first_name, e.last_name)) AS author_name,
+//                 COALESCE(r.role_name, "Admin College Coordinator") AS author_role
+//          FROM cc_notifications n
+//          LEFT JOIN cc_announcements a ON a.announcement_id = n.record_id
+//          LEFT JOIN em_employees e ON e.employee_id = a.created_by
+//          LEFT JOIN cc_roles r ON r.role_id = e.role_id
+//          WHERE n.user_id = :user_id
+//            AND n.module = :module
+//          ORDER BY n.created_at DESC
+//          LIMIT 20'
+//     );
+//     $announcementStmt->execute([
+//         ':user_id' => $currentUserId,
+//         ':module' => 'communications',
+//     ]);
+//     $announcementRows = $announcementStmt->fetchAll(PDO::FETCH_ASSOC);
 
-    foreach ($announcementRows as $row) {
-        $createdAt = new DateTime($row['created_at'], $tz);
-        $priority = strtolower((string) ($row['notification_type'] ?? 'announcement'));
-        $message = trim((string) ($row['message'] ?? ''));
-        $authorDisplay = trim((string) ($row['author_role'] ?? ''));
-        if ($authorDisplay === '') {
-            $authorDisplay = trim((string) ($row['author_name'] ?? ''));
-        }
-        if ($authorDisplay === '') {
-            $authorDisplay = 'Admin College Coordinator';
-        }
+//     foreach ($announcementRows as $row) {
+//         $createdAt = new DateTime($row['created_at'], $tz);
+//         $priority = strtolower((string) ($row['notification_type'] ?? 'announcement'));
+//         $message = trim((string) ($row['message'] ?? ''));
+//         $authorDisplay = trim((string) ($row['author_role'] ?? ''));
+//         if ($authorDisplay === '') {
+//             $authorDisplay = trim((string) ($row['author_name'] ?? ''));
+//         }
+//         if ($authorDisplay === '') {
+//             $authorDisplay = 'Admin College Coordinator';
+//         }
 
-        $imageFile = trim((string) ($row['image_file'] ?? ''));
-        $imageUrl = $imageFile !== '' ? '/schoolm/modules/college-coor-main/uploads/announcements/' . ltrim($imageFile, '/') : '';
+//         $imageFile = trim((string) ($row['image_file'] ?? ''));
+//         $imageUrl = $imageFile !== '' ? '/schoolm/modules/college-coor-main/uploads/announcements/' . ltrim($imageFile, '/') : '';
 
         $announcementNotifications[] = [
             'id' => 'announcement_' . (int) $row['notification_id'],
@@ -161,184 +199,144 @@ $chartDataJson = json_encode([
     'statusLabels' => $statusLabels,
     'statusCounts' => $statusCounts
 ]);
+*/
+
 ?>
 
-<div class="module-header">
-    <h1>Dashboard Overview</h1>
-    <p class="text-muted small">Summary of academic analytics, events, and recent activities</p>
+<div class="module-header ced-dashboard-header">
+    <div>
+        <span class="ced-eyebrow">Community Extension Coordinator</span>
+        <h1>Dashboard Overview</h1>
+        <p>Monitor programs, activities, partnerships, and community impact.</p>
+    </div>
+    <div class="ced-header-date"><i class="fa-regular fa-calendar"></i> November 26, 2026</div>
 </div>
 
-<div class="module-content">
-    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
-    <!-- Analytics Charts Section -->
-    <section class="analytics-section">
-        
-        <div class="charts-grid">
-            <!-- Students per Program Chart -->
-            <div class="chart-container">
-                <h3 class="chart-title">Students per Program</h3>
-                <div class="chart-wrapper">
-                    <canvas id="studentsPerProgramChart"></canvas>
+<div class="module-content ced-dashboard">
+    <section class="ced-summary-grid" aria-label="Dashboard summary">
+        <?php foreach ($summaryCards as $card): ?>
+            <article class="ced-summary-card ced-tone-<?php echo $card['tone']; ?>">
+                <div class="ced-summary-icon"><i class="<?php echo $card['icon']; ?>"></i></div>
+                <div>
+                    <p><?php echo htmlspecialchars($card['label']); ?></p>
+                    <strong><?php echo htmlspecialchars($card['value']); ?></strong>
                 </div>
-            </div>
+            </article>
+        <?php endforeach; ?>
+    </section>
 
-            <!-- Faculty Load Distribution Chart -->
-            <div class="chart-container">
-                <h3 class="chart-title">Faculty Load Distribution</h3>
-                <div id="faultyLoadSummary" class="chart-subtitle" style="font-size: 13px; color: #6b7280; margin: 4px 0 10px;">Loading faculty load countsâ€¦</div>
-                <div class="chart-wrapper">
-                    <canvas id="facultyLoadChart"></canvas>
-                </div>
+    <section class="ced-status-panel ced-panel">
+        <div class="ced-panel-header">
+            <div>
+                <span class="ced-section-kicker">PROGRAMS</span>
+                <h2>Program Status Overview</h2>
             </div>
-
-            <!-- Student Academic Status Chart -->
-            <div class="chart-container">
-                <h3 class="chart-title">Student Academic Status</h3>
-                <div class="chart-wrapper">
-                    <canvas id="studentStatusChart"></canvas>
-                </div>
-            </div>
+            <span class="ced-total-label">24 total programs</span>
+        </div>
+        <div class="ced-status-grid">
+            <?php foreach ($programStatus as $status): ?>
+                <article class="ced-status-item">
+                    <div class="ced-status-heading">
+                        <span class="ced-status-dot ced-dot-<?php echo $status['tone']; ?>"></span>
+                        <span><?php echo htmlspecialchars($status['label']); ?></span>
+                        <strong><?php echo $status['value']; ?></strong>
+                    </div>
+                    <div class="ced-progress"><span class="ced-progress-<?php echo $status['tone']; ?>" style="width: <?php echo $status['percent']; ?>%"></span></div>
+                    <small><?php echo $status['percent']; ?>% of programs</small>
+                </article>
+            <?php endforeach; ?>
         </div>
     </section>
 
-    <!-- Main Content Grid -->
-    <div class="dashboard-grid">
-        <!-- Upcoming Events / Academic Calendar -->
-        <section class="upcoming-events-section">
-            <div class="section-header">
-                <h2 class="section-title">Academic Events Calendar</h2>
+    <div class="ced-main-grid">
+        <section class="ced-panel ced-upcoming">
+            <div class="ced-panel-header">
+                <div>
+                    <span class="ced-section-kicker">SCHEDULE</span>
+                    <h2>Upcoming Activities</h2>
+                </div>
+                <button type="button" class="ced-text-button">View calendar <i class="fa-solid fa-arrow-right"></i></button>
             </div>
-            
-            <div class="calendar-container">
-                <div class="calendar-header">
-                    <button id="prevMonth" class="btn-nav" onclick="previousMonth()">< Previous</button>
-                    <h3 id="monthYear">March 2026</h3>
-                    <button id="nextMonth" class="btn-nav" onclick="nextMonth()">Next ></button>
-                </div>
-                
-                <div class="calendar-grid">
-                    <div class="calendar-day-header">Sun</div>
-                    <div class="calendar-day-header">Mon</div>
-                    <div class="calendar-day-header">Tue</div>
-                    <div class="calendar-day-header">Wed</div>
-                    <div class="calendar-day-header">Thu</div>
-                    <div class="calendar-day-header">Fri</div>
-                    <div class="calendar-day-header">Sat</div>
-                    
-                    <div id="calendarDays" class="calendar-days">
-                        <!-- Days will be populated by JavaScript -->
-                    </div>
-                </div>
+            <div class="ced-table-wrap">
+                <table class="ced-table">
+                    <thead><tr><th>Activity Name</th><th>Date</th><th>Location</th><th>Status</th><th>Action</th></tr></thead>
+                    <tbody>
+                        <?php foreach ($upcomingActivities as $activity): ?>
+                            <tr>
+                                <td><strong><?php echo htmlspecialchars($activity['name']); ?></strong></td>
+                                <td><?php echo htmlspecialchars($activity['date']); ?></td>
+                                <td><?php echo htmlspecialchars($activity['location']); ?></td>
+                                <td><span class="ced-status-badge ced-badge-<?php echo strtolower($activity['status']); ?>"><?php echo htmlspecialchars($activity['status']); ?></span></td>
+                                <td><button type="button" class="ced-action-button" aria-label="View <?php echo htmlspecialchars($activity['name']); ?>"><i class="fa-solid fa-arrow-up-right-from-square"></i></button></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
             </div>
         </section>
 
-        <!-- Priority Alerts -->
-        <section class="priority-alerts-section">
-            <div class="priority-alerts-card">
-                <h2 class="section-title" style="padding: 20px;">Priority Alerts</h2>
-                <ul class="list-group list-group-flush mb-0">
-                    <?php if (empty($priorityAlerts)): ?>
-                        <li class="list-group-item text-center text-muted py-4 border-0">
-                            No upcoming priority alerts
-                        </li>
-                    <?php else: ?>
-                        <?php foreach ($priorityAlerts as $idx => $alert): ?>
-    <li class="list-group-item alert-item <?php echo $idx === count($priorityAlerts) - 1 ? 'no-border' : ''; ?>" data-start="<?php echo htmlspecialchars($alert['start_iso']); ?>" data-end="<?php echo htmlspecialchars($alert['end_iso'] ?? ''); ?>">
-        <div class="d-flex justify-content-between align-items-center" style="width:100%;">
-            <div class="d-flex flex-column flex-grow-1 align-items-start" style="gap: 6px;">
-                <div class="d-flex align-items-center gap-3" style="width:100%;">
-                    <div class="alert-text" style="flex:1;">
-                        <div class="alert-title"><?php echo htmlspecialchars($alert['title']); ?></div>
-                    </div>
-                </div>
-                <div class="d-flex flex-column align-items-start" style="gap: 4px; width:100%;">
-                    <div class="alert-time"><?php echo htmlspecialchars($alert['remaining']); ?></div>
-                    <span class="badge <?php echo $alert['badgeClass']; ?> alert-badge">
-                        <?php echo ucfirst($alert['priority']); ?>
-                    </span>
+        <aside class="ced-panel ced-impact-panel">
+            <div class="ced-panel-header">
+                <div>
+                    <span class="ced-section-kicker">OUTCOME</span>
+                    <h2>Community Impact</h2>
                 </div>
             </div>
-        </div>
-    </li>
-<?php endforeach; ?>
-
-                    <?php endif; ?>
-                </ul>
+            <div class="ced-impact-grid">
+                <?php foreach ($impactCards as $impact): ?>
+                    <article class="ced-impact-card">
+                        <div class="ced-impact-icon"><i class="<?php echo $impact['icon']; ?>"></i></div>
+                        <strong><?php echo htmlspecialchars($impact['value']); ?></strong>
+                        <span><?php echo htmlspecialchars($impact['label']); ?></span>
+                    </article>
+                <?php endforeach; ?>
             </div>
-        </section>
+        </aside>
+    </div>
 
-        <!-- Events Modal -->
-        <div id="eventsModal" class="events-modal" style="display: none;">
-            <div class="modal-content">
-                <button class="modal-close" onclick="closeEventsModal()">&times;</button>
-                <h2 id="modalDateTitle">Events</h2>
-                <div id="modalEventsList" class="modal-events-list">
-                    <!-- Events will be populated by JavaScript -->
+    <div class="ced-bottom-grid">
+        <section class="ced-panel ced-recent">
+            <div class="ced-panel-header">
+                <div>
+                    <span class="ced-section-kicker">ACTIVITY LOG</span>
+                    <h2>Recent Activities</h2>
                 </div>
             </div>
-        </div>
-
-        <!-- Recent Activities -->
-        <section class="recent-activities-section" style="grid-column: 1 / -1;">
-            <div class="section-header" style="display: flex; justify-content: space-between; align-items: center;">
-                <h2 class="section-title">Recent Activities</h2>
-                <button onclick="openActivitiesModal()" style="padding: 6px 12px; background-color: rgb(14, 28, 90); color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 13px;">View All</button>
-            </div>
-            
-            <div class="activities-list" id="activitiesList">
-                <?php if (empty($recentActivities)): ?>
-                    <div class="activity-item" style="padding: 15px; text-align: center; color: #999;">
-                        No recent activities yet
-                    </div>
-                <?php else: ?>
-                    <?php foreach (array_slice($recentActivities, 0, 6) as $activity): ?>
-                        <div class="activity-item" style="padding: 12px; border-radius: 5px; background-color: #f0f9ff; border-left: 4px solid #3b82f6; margin-bottom: 8px;">
-                            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
-                                <div style="flex: 1;">
-                                    <div style="font-weight: 600; color: #1f2937; font-size: 14px;">
-                                        <?php echo htmlspecialchars($activity['type']); ?>
-                                    </div>
-                                    <div style="color: #4b5563; font-size: 13px; margin: 4px 0;">
-                                        <?php echo htmlspecialchars($activity['description']); ?>
-                                    </div>
-                                    <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px;">
-                                        <span style="font-size: 11px; color: #6b7280;"><?php echo htmlspecialchars($activity['module']); ?></span>
-                                        <span class="activity-time" data-timestamp="<?php echo htmlspecialchars($activity['timestamp']); ?>" style="font-size: 11px; color: #9ca3af;">
-                                            Loading time…
-                                        </span>
-                                    </div>
-                                </div>
-                            </div>
+            <div class="ced-activity-list">
+                <?php foreach ($recentActivities as $activity): ?>
+                    <article class="ced-activity-item">
+                        <div class="ced-activity-icon"><i class="<?php echo $activity['icon']; ?>"></i></div>
+                        <div class="ced-activity-copy">
+                            <strong><?php echo htmlspecialchars($activity['title']); ?></strong>
+                            <span><?php echo htmlspecialchars($activity['detail']); ?></span>
                         </div>
-                    <?php endforeach; ?>
-                <?php endif; ?>
+                        <time><?php echo htmlspecialchars($activity['time']); ?></time>
+                    </article>
+                <?php endforeach; ?>
             </div>
         </section>
 
-        <!-- Activities Modal -->
-        <div id="activitiesModal" class="activities-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 99999; align-items: center; justify-content: center;">
-            <div style="background: white; border-radius: 8px; padding: 30px; max-width: 600px; width: 90%; max-height: 80vh; overflow-y: auto; position: relative;">
-                <button onclick="closeActivitiesModal()" style="position: absolute; top: 15px; right: 15px; background: none; border: none; font-size: 24px; cursor: pointer; color: #6b7280;">&times;</button>
-                
-                <h2 style="margin-top: 0; margin-bottom: 20px; color: #1f2937; font-size: 22px;">All Recent Activities</h2>
-                
-                <div id="allActivitiesList" style="display: flex; flex-direction: column; gap: 10px;">
-                    <!-- Activities will be populated by JavaScript -->
+        <section class="ced-panel ced-pending">
+            <div class="ced-panel-header">
+                <div>
+                    <span class="ced-section-kicker">NEEDS ATTENTION</span>
+                    <h2>Pending Tasks &amp; Submissions</h2>
                 </div>
+                <span class="ced-count-badge">4 pending</span>
             </div>
-        </div>
+            <div class="ced-task-list">
+                <?php foreach ($pendingTasks as $task): ?>
+                    <article class="ced-task-item">
+                        <div class="ced-task-marker ced-task-<?php echo $task['tone']; ?>"></div>
+                        <div class="ced-task-copy">
+                            <strong><?php echo htmlspecialchars($task['title']); ?></strong>
+                            <span><?php echo htmlspecialchars($task['type']); ?> · <?php echo htmlspecialchars($task['due']); ?></span>
+                        </div>
+                        <button type="button" class="ced-action-button" aria-label="Open <?php echo htmlspecialchars($task['title']); ?>"><i class="fa-solid fa-chevron-right"></i></button>
+                    </article>
+                <?php endforeach; ?>
+            </div>
+        </section>
     </div>
 </div>
-    
-
-<!-- Chart.js CDN -->
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.js"></script>
-<script>
-window.eventsByDate = <?php echo json_encode($eventsByDate); ?>;
-window.notificationEvents = <?php echo json_encode($notificationAlerts); ?>;
-window.chartData = <?php echo $chartDataJson; ?>;
-window.serverTimestamp = <?php echo json_encode($serverTimestampIso); ?>;
-window.allActivities = <?php echo json_encode($recentActivities); ?>;
-</script>
-<script src="js/modules/dashboard-overview.js"></script>
 
