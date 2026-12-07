@@ -13,6 +13,11 @@ function cnaInitPage() {
     const modal = root.querySelector('#cnaModal');
     const modalContent = root.querySelector('#cnaModalContent');
     const totalCommunitiesValue = root.querySelector('#cnaTotalCommunities');
+    const addModal = root.querySelector('#cnaAddModal');
+    const addForm = root.querySelector('#cnaAddForm');
+    const addSaveBtn = root.querySelector('#cnaAddSaveBtn');
+    const addError = root.querySelector('#cnaAddError');
+    const addBtn = root.querySelector('#cnaAddBtn');
 
     function escapeHtml(value) {
         return String(value ?? '')
@@ -21,6 +26,40 @@ function cnaInitPage() {
             .replace(/>/g, '&gt;')
             .replace(/"/g, '&quot;')
             .replace(/'/g, '&#039;');
+    }
+
+    function formatNumber(value) {
+        if (value === null || value === undefined || String(value).trim() === '') return '—';
+        const number = Number(String(value).replace(/,/g, ''));
+        return Number.isFinite(number)
+            ? new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(number)
+            : '—';
+    }
+
+    function formatDate(value) {
+        if (value === null || value === undefined || String(value).trim() === '') return '—';
+
+        const dateString = String(value).trim();
+        const dateOnlyMatch = dateString.match(/^([0-9]{4})-([0-9]{2})-([0-9]{2})/);
+        if (dateOnlyMatch) {
+            const [, year, month, day] = dateOnlyMatch;
+            const date = new Date(Number(year), Number(month) - 1, Number(day));
+            if (!Number.isNaN(date.getTime())) {
+                return new Intl.DateTimeFormat('en-US', {
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric'
+                }).format(date);
+            }
+        }
+
+        const date = new Date(dateString);
+        if (Number.isNaN(date.getTime())) return '—';
+        return new Intl.DateTimeFormat('en-US', {
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric'
+        }).format(date);
     }
 
     function renderTable(records) {
@@ -104,28 +143,91 @@ function cnaInitPage() {
         }
     }
 
-    if (searchInput) {
-        searchInput.addEventListener('input', filterCommunityRecords);
+    function closeAddModal() {
+        if (!addModal) return;
+        addModal.classList.remove('is-open');
+        addModal.setAttribute('aria-hidden', 'true');
     }
 
-    tabs.forEach(tab => {
-        tab.addEventListener('click', () => {
-            const target = tab.dataset.cnaTab;
-            tabs.forEach(item => item.classList.toggle('active', item === tab));
-            panels.forEach(panel => {
-                panel.classList.toggle('active', panel.dataset.cnaPanel === target);
-            });
+    if (addBtn && addModal) {
+        addBtn.addEventListener('click', () => {
+            if (addForm) addForm.reset();
+            if (addError) {
+                addError.textContent = '';
+                addError.hidden = true;
+            }
+            addModal.classList.add('is-open');
+            addModal.setAttribute('aria-hidden', 'false');
         });
-    });
+    }
+
+    if (addForm) {
+        addForm.addEventListener('submit', async event => {
+            event.preventDefault();
+
+            if (addError) {
+                addError.textContent = '';
+                addError.hidden = true;
+            }
+
+            if (addSaveBtn) {
+                addSaveBtn.disabled = true;
+                addSaveBtn.textContent = 'Saving...';
+            }
+
+            try {
+                const response = await fetch('api/add_community.php', {
+                    method: 'POST',
+                    body: new FormData(addForm),
+                    credentials: 'same-origin'
+                });
+                const result = await response.json();
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'Unable to add community.');
+                }
+
+                closeAddModal();
+                await loadCommunities();
+            } catch (error) {
+                if (addError) {
+                    addError.textContent = error.message || 'Unable to add community.';
+                    addError.hidden = false;
+                }
+            } finally {
+                if (addSaveBtn) {
+                    addSaveBtn.disabled = false;
+                    addSaveBtn.textContent = 'Save Community';
+                }
+            }
+        });
+    }
 
     function openCommunityModal(selected) {
         if (!selected || !modal || !modalContent) return;
 
+        const displayValue = value => {
+            if (value === null || value === undefined || String(value).trim() === '') return '—';
+            return escapeHtml(value);
+        };
+
+        const location = [selected.barangay, selected.municipality, selected.province, selected.region]
+            .filter(part => part !== null && part !== undefined && String(part).trim() !== '')
+            .join(', ');
+
         modalContent.innerHTML = `
-            <div class="cna-modal-item"><strong>Community:</strong> ${escapeHtml(selected.community)}</div>
-            <div class="cna-modal-item"><strong>Focus Area:</strong> ${escapeHtml(selected.focusArea)}</div>
-            <div class="cna-modal-item"><strong>Location:</strong> ${escapeHtml(selected.location)}</div>
-            <div class="cna-modal-item"><strong>Status:</strong> ${escapeHtml(selected.status)}</div>
+            <div class="cna-modal-item"><strong>Community:</strong> ${displayValue(selected.community)}</div>
+            <div class="cna-modal-item"><strong>Barangay:</strong> ${displayValue(selected.barangay)}</div>
+            <div class="cna-modal-item"><strong>Location:</strong> ${displayValue(location)}</div>
+            <div class="cna-modal-item"><strong>Population:</strong> ${displayValue(formatNumber(selected.population))}</div>
+            <div class="cna-modal-item"><strong>Household Count:</strong> ${displayValue(formatNumber(selected.household_count))}</div>
+            <div class="cna-modal-item"><strong>Address:</strong> ${displayValue(selected.address)}</div>
+            <div class="cna-modal-item"><strong>Contact Person:</strong> ${displayValue(selected.contact_person)}</div>
+            <div class="cna-modal-item"><strong>Contact Number:</strong> ${displayValue(selected.contact_number)}</div>
+            <div class="cna-modal-item"><strong>Email:</strong> ${displayValue(selected.email)}</div>
+            <div class="cna-modal-item"><strong>Date Registered:</strong> ${displayValue(formatDate(selected.date_registered))}</div>
+            <div class="cna-modal-item"><strong>Status:</strong> ${displayValue(selected.status)}</div>
+            <div class="cna-modal-item"><strong>Remarks:</strong> ${displayValue(selected.remarks)}</div>
         `;
         modal.classList.add('is-open');
         modal.setAttribute('aria-hidden', 'false');
@@ -143,6 +245,11 @@ function cnaInitPage() {
         if (closeTarget && modal) {
             modal.classList.remove('is-open');
             modal.setAttribute('aria-hidden', 'true');
+        }
+
+        const closeAddTarget = event.target.closest('[data-cna-close="add-modal"]');
+        if (closeAddTarget) {
+            closeAddModal();
         }
 
         const rowTarget = event.target.closest('tr[data-id]');

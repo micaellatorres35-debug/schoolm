@@ -40,7 +40,7 @@
                     <h2 class="cna-panel-title">Community Records</h2>
                     <p class="cna-panel-subtitle">Community Profiling and Target Community Identification</p>
                 </div>
-                <button class="cna-primary-btn" type="button">+ Add Community</button>
+                <button id="cnaAddBtn" class="cna-primary-btn" type="button">+ Add Community</button>
             </div>
 
             <div class="cna-search-wrap">
@@ -89,6 +89,101 @@
                     <h3 id="cnaModalTitle">Community Details</h3>
                     <p class="cna-modal-copy">Sample data view for community planning and engagement activities.</p>
                     <div id="cnaModalContent" class="cna-modal-content"></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cnaAddModal" class="cna-modal" aria-hidden="true">
+            <div class="cna-modal-backdrop" data-cna-close="add-modal"></div>
+            <div class="cna-modal-card cna-add-modal-card" role="dialog" aria-modal="true" aria-labelledby="cnaAddModalTitle">
+                <button class="cna-modal-close" type="button" data-cna-close="add-modal" aria-label="Close">×</button>
+                <div class="cna-modal-body">
+                    <h3 id="cnaAddModalTitle">Add Community</h3>
+                    <p class="cna-modal-copy">Register a new community profile.</p>
+
+                    <div id="cnaAddError" class="cna-form-error" role="alert" hidden></div>
+
+                    <form id="cnaAddForm">
+                        <div class="cna-form-grid">
+                            <label class="cna-form-field cna-form-field-full">
+                                <span>Community Name <em>*</em></span>
+                                <input type="text" name="community_name" required>
+                            </label>
+
+                            <label class="cna-form-field">
+                                <span>Barangay</span>
+                                <input type="text" name="barangay">
+                            </label>
+
+                            <label class="cna-form-field">
+                                <span>Municipality</span>
+                                <input type="text" name="municipality">
+                            </label>
+
+                            <label class="cna-form-field">
+                                <span>Province</span>
+                                <input type="text" name="province">
+                            </label>
+
+                            <label class="cna-form-field">
+                                <span>Region</span>
+                                <input type="text" name="region">
+                            </label>
+
+                            <label class="cna-form-field">
+                                <span>Population</span>
+                                <input type="number" name="population" min="0" step="1">
+                            </label>
+
+                            <label class="cna-form-field">
+                                <span>Household Count</span>
+                                <input type="number" name="household_count" min="0" step="1">
+                            </label>
+
+                            <label class="cna-form-field cna-form-field-full">
+                                <span>Address</span>
+                                <input type="text" name="address">
+                            </label>
+
+                            <label class="cna-form-field">
+                                <span>Contact Person</span>
+                                <input type="text" name="contact_person">
+                            </label>
+
+                            <label class="cna-form-field">
+                                <span>Contact Number</span>
+                                <input type="text" name="contact_number">
+                            </label>
+
+                            <label class="cna-form-field">
+                                <span>Email</span>
+                                <input type="email" name="email">
+                            </label>
+
+                            <label class="cna-form-field">
+                                <span>Date Registered</span>
+                                <input type="date" name="date_registered">
+                            </label>
+
+                            <label class="cna-form-field cna-form-field-full">
+                                <span>Status</span>
+                                <select name="status">
+                                    <option value="Proposed">Proposed</option>
+                                    <option value="Selected">Selected</option>
+                                </select>
+                            </label>
+
+                            <label class="cna-form-field cna-form-field-full">
+                                <span>Remarks</span>
+                                <textarea name="remarks" rows="3"></textarea>
+                            </label>
+                        </div>
+
+                        <div class="cna-form-actions">
+                            <button type="button" class="cna-secondary-btn" data-cna-close="add-modal">Cancel</button>
+                            <button id="cnaAddSaveBtn" type="submit" class="cna-primary-btn">Save Community</button>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>

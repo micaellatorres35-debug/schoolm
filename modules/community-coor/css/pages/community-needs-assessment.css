@@ -335,8 +335,10 @@
     position: fixed;
     inset: 0;
     display: none;
-    align-items: center;
+     align-items: flex-start;      /* dati: center */
     justify-content: center;
+    padding: 90px 12px 24px;      /* 90px = taas ng navbar + konting gap; ayusin ayon sa navbar mo */
+    overflow-y: auto;
     z-index: 1000;
 }
 
@@ -393,11 +395,90 @@
 }
 
 #cnaRoot .cna-modal-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 10px;
+    align-items: start;
     padding: 10px 12px;
     border-radius: 5px;
     background: #f8f9fa;
     border: 1px solid #e9ecef;
     color: var(--cna-text);
+}
+
+#cnaRoot .cna-add-modal-card {
+    width: min(720px, calc(100vw - 24px));
+    max-height: calc(100vh - 114px);
+    overflow-y: auto;
+}
+
+#cnaRoot .cna-form-error {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    border: 1px solid #f5c2c7;
+    border-radius: 5px;
+    background: #f8d7da;
+    color: #842029;
+    font-size: 14px;
+}
+
+#cnaRoot .cna-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+#cnaRoot .cna-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+#cnaRoot .cna-form-field-full {
+    grid-column: 1 / -1;
+}
+
+#cnaRoot .cna-form-field span {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--cna-text);
+}
+
+#cnaRoot .cna-form-field em {
+    color: #dc3545;
+    font-style: normal;
+}
+
+#cnaRoot .cna-form-field input,
+#cnaRoot .cna-form-field select,
+#cnaRoot .cna-form-field textarea {
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--cna-text);
+    font-size: 14px;
+    outline: none;
+}
+
+#cnaRoot .cna-form-field textarea {
+    resize: vertical;
+}
+
+#cnaRoot .cna-form-field input:focus,
+#cnaRoot .cna-form-field select:focus,
+#cnaRoot .cna-form-field textarea:focus {
+    border-color: var(--cna-navy);
+    box-shadow: 0 0 0 3px rgba(24, 0, 98, 0.12);
+}
+
+#cnaRoot .cna-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 18px;
 }
 
 @media (min-width: 769px) and (max-width: 991px) {
@@ -425,6 +506,15 @@
     #cnaRoot .cna-tab,
     #cnaRoot .cna-primary-btn,
     #cnaRoot .cna-secondary-btn {
+        width: 100%;
+    }
+
+    #cnaRoot .cna-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #cnaRoot .cna-form-actions {
+        flex-direction: column;
         width: 100%;
     }
 }
