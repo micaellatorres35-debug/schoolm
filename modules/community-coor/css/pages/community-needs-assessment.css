@@ -294,6 +294,36 @@
     color: var(--cna-warning);
 }
 
+#cnaRoot .cna-status-inactive {
+    background: #e9ecef;
+    color: #6c757d;
+}
+
+#cnaRoot .cna-status-edit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+#cnaRoot .cna-status-edit select {
+    min-height: 36px;
+    padding: 6px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--cna-text);
+    font-size: 14px;
+}
+
+#cnaRoot .cna-status-msg.is-success {
+    color: var(--cna-success);
+}
+
+#cnaRoot .cna-status-msg.is-error {
+    color: #dc3545;
+}
+
 #cnaRoot .cna-footer {
     display: flex;
     justify-content: space-between;
@@ -484,6 +514,108 @@
     margin-top: 18px;
 }
 
+#cnaRoot .cna-assessment-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+#cnaRoot .cna-assessment-stat {
+    min-height: 92px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: var(--cna-card);
+    border-left: 4px solid var(--cna-navy);
+    border-radius: 8px;
+    box-shadow: var(--cna-shadow);
+}
+#cnaRoot .cna-assessment-stat:nth-child(2) { border-left-color: #6f42c1; }
+#cnaRoot .cna-assessment-stat:nth-child(3) { border-left-color: #dc3545; }
+#cnaRoot .cna-assessment-stat:nth-child(4) { border-left-color: #fd7e14; }
+#cnaRoot .cna-assessment-stat span { color: var(--cna-muted); font-size: 13px; font-weight: 600; }
+#cnaRoot .cna-assessment-stat strong { margin-top: 6px; font-size: 24px; color: var(--cna-text); }
+
+#cnaRoot .cna-assessment-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(150px, 1fr)) minmax(150px, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+#cnaRoot .cna-assessment-filters select,
+#cnaRoot .cna-assessment-filters input[type="date"] {
+    min-height: 42px;
+    padding: 9px 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--cna-text);
+}
+#cnaRoot .cna-assessment-table-wrap { overflow-x: auto; }
+#cnaRoot .cna-assessment-table { min-width: 1050px; }
+#cnaRoot .cna-assessment-summary { margin-top: 14px; }
+
+#cnaRoot .cna-priority,
+#cnaRoot .cna-assessment-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+#cnaRoot .cna-priority-high { background: #f8d7da; color: #842029; }
+#cnaRoot .cna-priority-medium { background: var(--cna-warning-soft); color: #b45309; }
+#cnaRoot .cna-priority-low { background: var(--cna-success-soft); color: var(--cna-success); }
+#cnaRoot .cna-assessment-status-draft { background: #e9ecef; color: #6c757d; }
+#cnaRoot .cna-assessment-status-completed { background: var(--cna-success-soft); color: var(--cna-success); }
+#cnaRoot .cna-assessment-status-for-review { background: #ede7f6; color: #6f42c1; }
+
+#cnaRoot .cna-action-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+#cnaRoot .cna-action-btn {
+    padding: 6px 8px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    background: #fff;
+    color: var(--cna-navy);
+    font-size: 12px;
+    cursor: pointer;
+}
+#cnaRoot .cna-action-btn:hover { background: #f8f9fa; }
+#cnaRoot .cna-action-danger { color: #dc3545; }
+
+#cnaRoot .cna-assessment-modal-card,
+#cnaRoot .cna-assessment-details-card {
+    width: min(900px, calc(100vw - 24px));
+}
+#cnaRoot .cna-assessment-modal-card { max-height: calc(100vh - 114px); }
+#cnaRoot .cna-assessment-modal-card form { display: flex; flex-direction: column; min-height: 0; }
+#cnaRoot .cna-assessment-form-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-right: 4px; }
+#cnaRoot .cna-form-section-title { margin: 16px 0 10px; color: var(--cna-navy); font-size: 15px; }
+#cnaRoot .cna-needs-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#cnaRoot .cna-need-card {
+    margin-bottom: 14px;
+    padding: 14px;
+    border: 1px solid var(--cna-border);
+    border-radius: 8px;
+    background: #fff;
+}
+#cnaRoot .cna-need-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+#cnaRoot .cna-remove-need {
+    border: 0;
+    background: transparent;
+    color: #dc3545;
+    font-size: 13px;
+    cursor: pointer;
+}
+#cnaRoot .cna-detail-section {
+    display: grid;
+    gap: 8px;
+    margin-top: 10px;
+}
+#cnaRoot .cna-detail-section h4 { margin: 8px 0 2px; color: var(--cna-navy); }
+
 @media (min-width: 769px) and (max-width: 991px) {
     #cnaRoot .cna-stats {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -521,4 +653,8 @@
     #cnaRoot .cna-secondary-btn {
         width: 100%;
     }
+    #cnaRoot .cna-assessment-stats { grid-template-columns: 1fr; }
+    #cnaRoot .cna-assessment-filters { grid-template-columns: 1fr; }
+    #cnaRoot .cna-needs-header { flex-direction: column; align-items: flex-start; }
+    #cnaRoot .cna-assessment-modal-card { max-height: calc(100vh - 86px); }
 }
