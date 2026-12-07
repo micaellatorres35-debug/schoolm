@@ -28,40 +28,6 @@ function cnaInitPage() {
             .replace(/'/g, '&#039;');
     }
 
-    function formatNumber(value) {
-        if (value === null || value === undefined || String(value).trim() === '') return '—';
-        const number = Number(String(value).replace(/,/g, ''));
-        return Number.isFinite(number)
-            ? new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(number)
-            : '—';
-    }
-
-    function formatDate(value) {
-        if (value === null || value === undefined || String(value).trim() === '') return '—';
-
-        const dateString = String(value).trim();
-        const dateOnlyMatch = dateString.match(/^([0-9]{4})-([0-9]{2})-([0-9]{2})/);
-        if (dateOnlyMatch) {
-            const [, year, month, day] = dateOnlyMatch;
-            const date = new Date(Number(year), Number(month) - 1, Number(day));
-            if (!Number.isNaN(date.getTime())) {
-                return new Intl.DateTimeFormat('en-US', {
-                    month: 'long',
-                    day: 'numeric',
-                    year: 'numeric'
-                }).format(date);
-            }
-        }
-
-        const date = new Date(dateString);
-        if (Number.isNaN(date.getTime())) return '—';
-        return new Intl.DateTimeFormat('en-US', {
-            month: 'long',
-            day: 'numeric',
-            year: 'numeric'
-        }).format(date);
-    }
-
     function renderTable(records) {
         if (!tableBody) return;
 
@@ -219,13 +185,13 @@ function cnaInitPage() {
             <div class="cna-modal-item"><strong>Community:</strong> ${displayValue(selected.community)}</div>
             <div class="cna-modal-item"><strong>Barangay:</strong> ${displayValue(selected.barangay)}</div>
             <div class="cna-modal-item"><strong>Location:</strong> ${displayValue(location)}</div>
-            <div class="cna-modal-item"><strong>Population:</strong> ${displayValue(formatNumber(selected.population))}</div>
-            <div class="cna-modal-item"><strong>Household Count:</strong> ${displayValue(formatNumber(selected.household_count))}</div>
+            <div class="cna-modal-item"><strong>Population:</strong> ${displayValue(selected.population)}</div>
+            <div class="cna-modal-item"><strong>Household Count:</strong> ${displayValue(selected.household_count)}</div>
             <div class="cna-modal-item"><strong>Address:</strong> ${displayValue(selected.address)}</div>
             <div class="cna-modal-item"><strong>Contact Person:</strong> ${displayValue(selected.contact_person)}</div>
             <div class="cna-modal-item"><strong>Contact Number:</strong> ${displayValue(selected.contact_number)}</div>
             <div class="cna-modal-item"><strong>Email:</strong> ${displayValue(selected.email)}</div>
-            <div class="cna-modal-item"><strong>Date Registered:</strong> ${displayValue(formatDate(selected.date_registered))}</div>
+            <div class="cna-modal-item"><strong>Date Registered:</strong> ${displayValue(selected.date_registered)}</div>
             <div class="cna-modal-item"><strong>Status:</strong> ${displayValue(selected.status)}</div>
             <div class="cna-modal-item"><strong>Remarks:</strong> ${displayValue(selected.remarks)}</div>
         `;

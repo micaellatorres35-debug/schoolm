@@ -335,9 +335,9 @@
     position: fixed;
     inset: 0;
     display: none;
-     align-items: flex-start;      /* dati: center */
+    align-items: flex-start;
     justify-content: center;
-    padding: 90px 12px 24px;      /* 90px = taas ng navbar + konting gap; ayusin ayon sa navbar mo */
+    padding: 90px 12px 24px;
     overflow-y: auto;
     z-index: 1000;
 }
@@ -356,6 +356,9 @@
     position: relative;
     z-index: 1;
     width: min(600px, calc(100vw - 24px));
+    max-height: calc(100vh - 114px);
+    display: flex;
+    flex-direction: column;
     background: #fff;
     border: 1px solid var(--cna-border);
     border-radius: 8px;
@@ -374,11 +377,21 @@
     background: transparent;
     color: #6c757d;
     font-size: 20px;
+    line-height: 1;
     cursor: pointer;
+}
+
+#cnaRoot .cna-modal-close:hover { background: #f1f3f5; }
+
+#cnaRoot .cna-modal-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
 }
 
 #cnaRoot .cna-modal-body h3 {
     margin: 0 0 8px;
+    padding-right: 36px;
     font-size: 18px;
     color: var(--cna-text);
 }
@@ -391,7 +404,10 @@
 
 #cnaRoot .cna-modal-content {
     display: grid;
+    flex: 1 1 auto;
+    min-height: 0;
     gap: 10px;
+    overflow-y: auto;
 }
 
 #cnaRoot .cna-modal-item {
@@ -405,10 +421,13 @@
     border: 1px solid #e9ecef;
     color: var(--cna-text);
 }
+#cnaRoot .cna-modal-item strong { color: var(--cna-muted); font-size: 13px; }
+#cnaRoot .cna-modal-item span { word-break: break-word; }
 
 #cnaRoot .cna-add-modal-card {
+    display: flex;
+    flex-direction: column;
     width: min(720px, calc(100vw - 24px));
-    max-height: calc(100vh - 114px);
     overflow-y: auto;
 }
 
@@ -421,34 +440,23 @@
     color: #842029;
     font-size: 14px;
 }
-
 #cnaRoot .cna-form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
 }
-
 #cnaRoot .cna-form-field {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
-
-#cnaRoot .cna-form-field-full {
-    grid-column: 1 / -1;
-}
-
+#cnaRoot .cna-form-field-full { grid-column: 1 / -1; }
 #cnaRoot .cna-form-field span {
     font-size: 13px;
     font-weight: 600;
     color: var(--cna-text);
 }
-
-#cnaRoot .cna-form-field em {
-    color: #dc3545;
-    font-style: normal;
-}
-
+#cnaRoot .cna-form-field em { color: #dc3545; font-style: normal; }
 #cnaRoot .cna-form-field input,
 #cnaRoot .cna-form-field select,
 #cnaRoot .cna-form-field textarea {
@@ -462,18 +470,13 @@
     font-size: 14px;
     outline: none;
 }
-
-#cnaRoot .cna-form-field textarea {
-    resize: vertical;
-}
-
+#cnaRoot .cna-form-field textarea { resize: vertical; }
 #cnaRoot .cna-form-field input:focus,
 #cnaRoot .cna-form-field select:focus,
 #cnaRoot .cna-form-field textarea:focus {
     border-color: var(--cna-navy);
     box-shadow: 0 0 0 3px rgba(24, 0, 98, 0.12);
 }
-
 #cnaRoot .cna-form-actions {
     display: flex;
     justify-content: flex-end;
@@ -488,6 +491,16 @@
 }
 
 @media (max-width: 768px) {
+    #cnaRoot .cna-modal {
+        padding: 70px 12px 16px;
+    }
+    #cnaRoot .cna-modal-card {
+        max-height: calc(100vh - 86px);
+    }
+    #cnaRoot .cna-modal-item { grid-template-columns: 1fr; gap: 2px; }
+    #cnaRoot .cna-form-grid { grid-template-columns: 1fr; }
+    #cnaRoot .cna-form-actions { flex-direction: column; width: 100%; }
+
     #cnaRoot .cna-header,
     #cnaRoot .cna-section-header,
     #cnaRoot .cna-footer {
@@ -506,15 +519,6 @@
     #cnaRoot .cna-tab,
     #cnaRoot .cna-primary-btn,
     #cnaRoot .cna-secondary-btn {
-        width: 100%;
-    }
-
-    #cnaRoot .cna-form-grid {
-        grid-template-columns: 1fr;
-    }
-
-    #cnaRoot .cna-form-actions {
-        flex-direction: column;
         width: 100%;
     }
 }
