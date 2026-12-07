@@ -68,10 +68,38 @@
         </section>
 
         <section class="cna-panel" data-cna-panel="assessment">
-            <div class="cna-empty-panel">
-                <h3>Needs Assessment</h3>
-                <p>Sample assessment insights will appear here.</p>
+            <div class="cna-section-header">
+                <div>
+                    <h2 class="cna-panel-title">Needs Assessment</h2>
+                    <p class="cna-panel-subtitle">Identify community needs and recommended extension interventions</p>
+                </div>
+                <button id="cnaAddAssessmentBtn" class="cna-primary-btn" type="button">+ Add Assessment</button>
             </div>
+
+            <div class="cna-assessment-toolbar">
+                <input id="cnaAssessmentSearch" class="cna-search-input" type="search" placeholder="Search community or assessment title..." aria-label="Search assessments">
+                <select id="cnaAssessmentFocusFilter" class="cna-assessment-filter" aria-label="Filter by focus area">
+                    <option value="">All Focus Areas</option><option>Health</option><option>Education</option><option>Livelihood</option>
+                    <option>Environment</option><option>Agriculture</option><option>Disaster Preparedness</option><option>Infrastructure</option>
+                    <option>Social Welfare</option><option>Others</option>
+                </select>
+                <select id="cnaAssessmentPriorityFilter" class="cna-assessment-filter" aria-label="Filter by priority">
+                    <option value="">All Priorities</option><option>High</option><option>Medium</option><option>Low</option>
+                </select>
+                <select id="cnaAssessmentStatusFilter" class="cna-assessment-filter" aria-label="Filter by status">
+                    <option value="">All Statuses</option><option>Draft</option><option>Ongoing</option><option>Completed</option>
+                </select>
+                <label class="cna-date-filter"><span>From</span><input id="cnaAssessmentDateFrom" type="date"></label>
+                <label class="cna-date-filter"><span>To</span><input id="cnaAssessmentDateTo" type="date"></label>
+            </div>
+
+            <div class="cna-table-wrap cna-assessment-table-wrap">
+                <table class="cna-table cna-assessment-table" aria-label="Assessment records table">
+                    <thead><tr><th>Community Name</th><th>Assessment Title</th><th>Focus Area</th><th>Assessment Date</th><th>Priority Level</th><th>Beneficiaries</th><th>Status</th><th>Actions</th></tr></thead>
+                    <tbody id="cnaAssessmentTableBody"></tbody>
+                </table>
+            </div>
+            <div id="cnaAssessmentSummary" class="cna-summary cna-assessment-summary">Showing 0 records</div>
         </section>
 
         <section class="cna-panel" data-cna-panel="engagement">
@@ -134,6 +162,54 @@
                             <button id="cnaAddSaveBtn" type="submit" class="cna-primary-btn">Save Community</button>
                         </div>
                     </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="cnaAssessmentModal" class="cna-modal" aria-hidden="true">
+            <div class="cna-modal-backdrop" data-cna-close="assessment-modal"></div>
+            <div class="cna-modal-card cna-assessment-modal-card" role="dialog" aria-modal="true" aria-labelledby="cnaAssessmentModalTitle">
+                <button class="cna-modal-close" type="button" data-cna-close="assessment-modal" aria-label="Close">×</button>
+                <div class="cna-modal-body">
+                    <h3 id="cnaAssessmentModalTitle">Add Assessment</h3>
+                    <p class="cna-modal-copy">Document community needs and recommended interventions.</p>
+                    <div id="cnaAssessmentError" class="cna-form-error" role="alert" hidden></div>
+                    <form id="cnaAssessmentForm">
+                        <div class="cna-assessment-form-scroll">
+                            <h4 class="cna-form-section-title">Community Information</h4>
+                            <div class="cna-form-grid">
+                                <label class="cna-form-field cna-form-field-full"><span>Community Name <em>*</em></span><select id="cnaAssessmentCommunity" name="community_id" required></select></label>
+                                <label class="cna-form-field"><span>Assessment Title <em>*</em></span><input type="text" name="assessment_title" required></label>
+                                <label class="cna-form-field"><span>Assessment Date <em>*</em></span><input type="date" name="assessment_date" required></label>
+                                <label class="cna-form-field"><span>Assessment Method <em>*</em></span><select name="assessment_method" required><option value="">Select method</option><option>Survey</option><option>Interview</option><option>Focus Group Discussion</option><option>Community Consultation</option><option>Observation</option></select></label>
+                                <label class="cna-form-field"><span>Conducted By</span><input type="text" name="conducted_by"></label>
+                                <label class="cna-form-field cna-form-field-full"><span>Status</span><select name="status"><option>Draft</option><option>Ongoing</option><option>Completed</option></select></label>
+                            </div>
+                            <div class="cna-needs-header"><h4 class="cna-form-section-title">Identified Community Needs</h4><button id="cnaAddNeedBtn" type="button" class="cna-secondary-btn">+ Add Another Need</button></div>
+                            <div id="cnaNeedsContainer"></div>
+                        </div>
+                        <div class="cna-form-actions"><button type="button" class="cna-secondary-btn" data-cna-close="assessment-modal">Cancel</button><button id="cnaAssessmentSaveBtn" type="submit" class="cna-primary-btn">Save Assessment</button></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="cnaAssessmentDetailsModal" class="cna-modal" aria-hidden="true">
+            <div class="cna-modal-backdrop" data-cna-close="assessment-details"></div>
+            <div class="cna-modal-card cna-assessment-details-card" role="dialog" aria-modal="true" aria-labelledby="cnaAssessmentDetailsTitle">
+                <button class="cna-modal-close" type="button" data-cna-close="assessment-details" aria-label="Close">×</button>
+                <div class="cna-modal-body"><h3 id="cnaAssessmentDetailsTitle">Assessment Details</h3><div id="cnaAssessmentDetailsContent" class="cna-modal-content"></div></div>
+            </div>
+        </div>
+
+        <div id="cnaAssessmentDeleteModal" class="cna-modal" aria-hidden="true">
+            <div class="cna-modal-backdrop" data-cna-close="assessment-delete"></div>
+            <div class="cna-modal-card cna-assessment-delete-card" role="dialog" aria-modal="true" aria-labelledby="cnaAssessmentDeleteTitle">
+                <button class="cna-modal-close" type="button" data-cna-close="assessment-delete" aria-label="Close">×</button>
+                <div class="cna-modal-body">
+                    <h3 id="cnaAssessmentDeleteTitle">Delete Assessment</h3>
+                    <p class="cna-modal-copy">Are you sure you want to delete this assessment record?</p>
+                    <div class="cna-form-actions"><button type="button" class="cna-secondary-btn" data-cna-close="assessment-delete">Cancel</button><button id="cnaAssessmentDeleteConfirm" type="button" class="cna-primary-btn cna-delete-confirm-btn">Delete</button></div>
                 </div>
             </div>
         </div>
